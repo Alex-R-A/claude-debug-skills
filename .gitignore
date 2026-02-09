@@ -1,0 +1,6 @@
+.DS_Store
+.serena
+copy_debug_full.sh
+copy_debug_light.sh
+copy_debug_security.sh
+copy_all.sh
