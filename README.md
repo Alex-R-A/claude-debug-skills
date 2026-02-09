@@ -7,7 +7,7 @@
 
 You just shipped a feature. Claude wrote most of it. The tests pass, the types check, the linter is quiet. Everything looks fine.
 
-But "looks fine" is doing a lot of heavy lifting. You scan the code yourself and nothing jumps out. But you also know that the bugs that take down production at 3 AM never jump out. They hide in async flows you didn't trace, in error handlers that swallow the thing you needed to see, in off-by-one conditions that only matter when the data gets big enough.
+But "looks fine" is doing a lot of heavy lifting. You scan the code yourself and nothing jumps out. You also know that the bugs that take down production at 3 AM never jump out. They hide in async flows you didn't trace, in error handlers that swallow the thing you needed to see, in off-by-one conditions that only matter when the data gets big enough.
 
 The LLM that wrote the code won't find its own blind spots. It generated confidently and moved on. You need something that reads adversarially, not generatively.
 
@@ -79,9 +79,9 @@ load the debug-security skill and audit the HTTP routes in src/api/ — assume u
 ```bash
 git clone https://github.com/Alex-R-A/claude-debug-skills.git
 mkdir -p ~/.claude/skills
-cp -r claude-debug/debug-light ~/.claude/skills/
-cp -r claude-debug/debug-full ~/.claude/skills/
-cp -r claude-debug/debug-security ~/.claude/skills/
+cp -r claude-debug-skills/debug-light ~/.claude/skills/
+cp -r claude-debug-skills/debug-full ~/.claude/skills/
+cp -r claude-debug-skills/debug-security ~/.claude/skills/
 ```
 
 **Run your first audit:**
@@ -125,9 +125,9 @@ The skills track what they checked and what they didn't. The Session Context at 
 
 Structure. An unstructured review produces prose that sounds authoritative but has no accountability. These skills force a specific workflow: identify candidates, trace evidence, attempt disconfirmation, check outcome gates, classify. The format makes it obvious when reasoning is incomplete. You can look at a QUESTION finding and see exactly what's missing, what would resolve it, and which way the answer would go.
 
-**"JS/TS only?"**
+**"Which languages?"**
 
-The analysis patterns are general, but the category checklists and tool integrations target JavaScript and TypeScript codebases.
+Currently targeting JavaScript and TypeScript. The analysis patterns and evidence methodology are language-agnostic; additional language support is in progress.
 
 ---
 
